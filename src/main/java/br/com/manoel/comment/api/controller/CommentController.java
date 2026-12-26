@@ -52,16 +52,16 @@ public class CommentController {
     private CommentOutputDTO convertToModel(Comment comment) {
         return CommentOutputDTO.builder()
                 .id(comment.getId())
-                .username(comment.getUsername())
-                .comment(comment.getComment())
+                .author(comment.getAuthor())
+                .text(comment.getText())
                 .build();
     }
 
     private CommentDetailOutputDTO convertToDetailModel(Comment comment) {
         return CommentDetailOutputDTO.builder()
                 .id(comment.getId())
-                .username(comment.getUsername())
-                .comment(comment.getComment())
+                .author(comment.getAuthor())
+                .text(comment.getText())
                 .createdAt(comment.getCreatedAt())
                 .build();
     }

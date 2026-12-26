@@ -17,8 +17,8 @@ public class Comment {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
-    private String username;
-    private String comment;
+    private String author;
+    private String text;
     private Boolean approved;
     private OffsetDateTime createdAt;
 

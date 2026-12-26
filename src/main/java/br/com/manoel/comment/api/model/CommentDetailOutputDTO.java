@@ -10,7 +10,7 @@ import java.util.UUID;
 @Data
 public class CommentDetailOutputDTO {
     private UUID id;
-    private String username;
-    private String comment;
+    private String author;
+    private String text;
     private OffsetDateTime createdAt;
 }

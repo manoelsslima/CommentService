@@ -22,8 +22,8 @@ public class CommentService {
     public Comment add(CommentInputDTO commentInputDTO) {
         // TODO: call moderate service
         Comment comment = Comment.builder()
-                .username(commentInputDTO.username())
-                .comment(commentInputDTO.comment())
+                .author(commentInputDTO.author())
+                .text(commentInputDTO.text())
                 .approved(true)
                 .build();
         return this.commentRepository.saveAndFlush(comment);

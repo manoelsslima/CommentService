@@ -1,0 +1,67 @@
+package br.com.manoel.comment.api.controller;
+
+import br.com.manoel.comment.api.model.CommentDetailOutputDTO;
+import br.com.manoel.comment.api.model.CommentInputDTO;
+import br.com.manoel.comment.api.model.CommentOutputDTO;
+import br.com.manoel.comment.api.service.CommentService;
+import br.com.manoel.comment.domain.model.Comment;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.Optional;
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/v1/comments")
+public class CommentController {
+
+    private final CommentService commentService;
+
+    public CommentController(CommentService commentService) {
+        this.commentService = commentService;
+    }
+
+    @PostMapping
+    public CommentOutputDTO add(@RequestBody CommentInputDTO commentInputDTO) {
+        Comment comment = this.commentService.add(commentInputDTO);
+        return convertToModel(comment);
+    }
+
+    @GetMapping
+    public Page<CommentOutputDTO> listApproved(@PageableDefault Pageable pageable) {
+        Page<Comment> approvedComments = this.commentService.listApproved(pageable);
+        return approvedComments.map(this::convertToModel);
+    }
+
+    @GetMapping("/{commentId}")
+    public CommentDetailOutputDTO findOne(@PathVariable UUID commentId) {
+        Optional<Comment> comment = this.commentService.findOne(commentId);
+        if (comment.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        return this.convertToDetailModel(comment.get());
+    }
+
+    private CommentOutputDTO convertToModel(Comment comment) {
+        return CommentOutputDTO.builder()
+                .id(comment.getId())
+                .username(comment.getUsername())
+                .comment(comment.getComment())
+                .build();
+    }
+
+    private CommentDetailOutputDTO convertToDetailModel(Comment comment) {
+        return CommentDetailOutputDTO.builder()
+                .id(comment.getId())
+                .username(comment.getUsername())
+                .comment(comment.getComment())
+                .createdAt(comment.getCreatedAt())
+                .build();
+    }
+
+
+}

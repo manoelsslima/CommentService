@@ -26,18 +26,21 @@ public class CommentController {
     }
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public CommentOutputDTO add(@RequestBody CommentInputDTO commentInputDTO) {
         Comment comment = this.commentService.add(commentInputDTO);
         return convertToModel(comment);
     }
 
     @GetMapping
+    @ResponseStatus(HttpStatus.OK)
     public Page<CommentOutputDTO> listApproved(@PageableDefault Pageable pageable) {
         Page<Comment> approvedComments = this.commentService.listApproved(pageable);
         return approvedComments.map(this::convertToModel);
     }
 
     @GetMapping("/{commentId}")
+    @ResponseStatus(HttpStatus.OK)
     public CommentDetailOutputDTO findOne(@PathVariable UUID commentId) {
         Optional<Comment> comment = this.commentService.findOne(commentId);
         if (comment.isEmpty()) {
@@ -62,6 +65,5 @@ public class CommentController {
                 .createdAt(comment.getCreatedAt())
                 .build();
     }
-
 
 }
